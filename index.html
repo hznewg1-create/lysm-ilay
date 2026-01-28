@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlayda'ya Özel ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Başlık */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2em;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1em;
+            font-style: italic;
+        }
+
+        /* Karakter Alanı */
+        #character-container {
+            width: 100%;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 2D Karakter */
+        .character {
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            transition: all 0.1s ease;
+        }
+
+        /* Şapka */
+        .cap {
+            width: 80px;
+            height: 40px;
+            background: #1a1a1a;
+            border-radius: 40px 40px 0 0;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .cap::after {
+            content: '';
+            width: 90px;
+            height: 15px;
+            background: #1a1a1a;
+            position: absolute;
+            bottom: 0;
+            left: -5px;
+            border-radius: 50%;
+        }
+
+        /* Kafa */
+        .head {
+            width: 80px;
+            height: 80px;
+            background-image: url(https://res.cloudinary.com/doayqqu1h/image/upload/v1769605454/WhatsApp_Image_2026-01-28_at_16.03.45_j6gtkv.jpg);
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%;
+            position: relative;
+            margin: -5px auto 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Gözler - Gerçek yüz var, gizle */
+        .eyes {
+            display: none;
+        }
+
+        .eye {
+            display: none;
+        }
+
+        /* Gülümseme - Gerçek yüz var, gizle */
+        .smile {
+            display: none;
+        }
+
+        /* Gövde */
+        .body {
+            width: 100px;
+            height: 120px;
+            background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 50px 50px 20px 20px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .body::after {
+            content: '';
+            width: 4px;
+            height: 80px;
+            background: #555;
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Kollar */
+        .arms {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            width: 140px;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .arm {
+            width: 25px;
+            height: 80px;
+            background: #2a2a2a;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .arm.left {
+            transform: rotate(-20deg);
+            transform-origin: top;
+        }
+
+        .arm.right {
+            transform: rotate(20deg);
+            transform-origin: top;
+        }
+
+        /* Eller */
+        .hand {
+            width: 20px;
+            height: 20px;
+            background: #8B6F47;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Bacaklar */
+        .legs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: -10px;
+        }
+
+        .leg {
+            width: 30px;
+            height: 80px;
+            background: #2d2d2d;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Ayakkabılar */
+        .shoe {
+            width: 35px;
+            height: 15px;
+            background: #1a1a1a;
+            border-radius: 10px 10px 5px 5px;
+            margin-top: -5px;
+        }
+
+        /* Mesaj Balonu */
+        .message-bubble {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10;
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 80%;
+        }
+
+        .message-bubble.show {
+            transform: translateX(-50%) scale(1);
+        }
+
+        #message-text {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 0.95em;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* Butonlar */
+        .buttons-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .action-btn {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            padding: 20px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .action-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .action-btn .emoji {
+            font-size: 2em;
+        }
+
+        .action-btn .text {
+            font-size: 0.9em;
+        }
+
+        /* Buton Renkleri */
+        .slap-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .punch-btn {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .hit-btn {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+
+        .explode-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        /* Partiküller */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        /* Animasyonlar */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% {
+                height: 12px;
+            }
+            95% {
+                height: 2px;
+            }
+        }
+
+        @keyframes spinEyes {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) rotate(360deg);
+            }
+        }
+
+        @keyframes slapShake {
+            0%, 100% {
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                transform: translateX(-15px) rotate(-8deg);
+            }
+            20% {
+                transform: translateX(15px) rotate(8deg);
+            }
+            30% {
+                transform: translateX(-12px) rotate(-6deg);
+            }
+            40% {
+                transform: translateX(12px) rotate(6deg);
+            }
+            50% {
+                transform: translateX(-8px) rotate(-4deg);
+            }
+            60% {
+                transform: translateX(8px) rotate(4deg);
+            }
+            70% {
+                transform: translateX(-4px) rotate(-2deg);
+            }
+            80% {
+                transform: translateX(4px) rotate(2deg);
+            }
+            90% {
+                transform: translateX(-2px) rotate(-1deg);
+            }
+        }
+
+        @keyframes punchKnockback {
+            0% {
+                transform: translateX(0) rotate(0deg);
+            }
+            20% {
+                transform: translateX(-30px) rotate(-15deg);
+            }
+            40% {
+                transform: translateX(20px) rotate(10deg);
+            }
+            60% {
+                transform: translateX(-10px) rotate(-5deg);
+            }
+            80% {
+                transform: translateX(5px) rotate(2deg);
+            }
+            100% {
+                transform: translateX(0) rotate(0deg);
+            }
+        }
+
+        @keyframes beatDown {
+            0%, 100% {
+                transform: scale(1) translateY(0);
+            }
+            10% {
+                transform: scale(0.9, 1.1) translateY(10px);
+            }
+            20% {
+                transform: scale(1.1, 0.9) translateY(-5px);
+            }
+            30% {
+                transform: scale(0.95, 1.05) translateY(8px);
+            }
+            40% {
+                transform: scale(1.05, 0.95) translateY(-3px);
+            }
+            50% {
+                transform: scale(0.97, 1.03) translateY(5px);
+            }
+            60% {
+                transform: scale(1.03, 0.97) translateY(-2px);
+            }
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        /* Animasyon Sınıfları */
+        .character.slapping {
+            animation: slapShake 0.6s ease-in-out;
+        }
+
+        .character.punching {
+            animation: punchKnockback 0.8s ease-in-out;
+        }
+
+        .character.beating {
+            animation: beatDown 1s ease-in-out;
+        }
+
+        .character.exploding {
+            animation: explode 1s ease-in-out;
+        }
+
+        /* Müzik Toggle Butonu */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .music-toggle:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(240, 147, 251, 0.6);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            #character-container {
+                height: 350px;
+            }
+            
+            .action-btn {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ses Dosyaları -->
+    <audio id="bgMusic" loop>
+        <!-- Slipknot - People = Shit instrumental version -->
+        <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_24b6e20f11.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="slapSound">
+        <source src="https://cdn.pixabay.com/audio/2022/03/24/audio_c6c0e61e32.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="punchSound">
+        <source src="https://cdn.pixabay.com/audio/2023/06/11/audio_bc5d5f8901.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hitSound">
+        <source src="https://cdn.pixabay.com/audio/2022/03/24/audio_1661edb527.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="explodeSound">
+        <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_9f5c9c3e64.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Müzik Kontrol Butonu -->
+        <button id="musicToggle" class="music-toggle" onclick="toggleMusic()">
+            <span id="musicIcon">🔇</span>
+        </button>
+
+        <!-- Başlık -->
+        <div class="header">
+            <h1>❤️ İlayda'ya Özel ❤️</h1>
+            <p class="subtitle">Seni düşünerek yapıldı 🌹</p>
+        </div>
+
+        <!-- Karakter Alanı -->
+        <div id="character-container">
+            <div class="character" id="character">
+                <!-- Şapka -->
+                <div class="cap"></div>
+                
+                <!-- Kafa -->
+                <div class="head">
+                    <div class="eyes">
+                        <div class="eye" id="leftEye"></div>
+                        <div class="eye" id="rightEye"></div>
+                    </div>
+                    <div class="smile" id="smile"></div>
+                </div>
+                
+                <!-- Gövde ve Kollar -->
+                <div class="body">
+                    <div class="arms">
+                        <div class="arm left">
+                            <div class="hand"></div>
+                        </div>
+                        <div class="arm right">
+                            <div class="hand"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bacaklar -->
+                <div class="legs">
+                    <div>
+                        <div class="leg"></div>
+                        <div class="shoe"></div>
+                    </div>
+                    <div>
+                        <div class="leg"></div>
+                        <div class="shoe"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mesaj Balonu -->
+            <div id="message-bubble" class="message-bubble">
+                <p id="message-text">Merhaba İlayda! 💕</p>
+            </div>
+        </div>
+
+        <!-- Etkileşim Butonları -->
+        <div class="buttons-container">
+            <button class="action-btn slap-btn" onclick="handleSlap()">
+                <span class="emoji">👋</span>
+                <span class="text">Tokat At</span>
+            </button>
+            
+            <button class="action-btn punch-btn" onclick="handlePunch()">
+                <span class="emoji">👊</span>
+                <span class="text">Yumruk At</span>
+            </button>
+            
+            <button class="action-btn hit-btn" onclick="handleBeat()">
+                <span class="emoji">💪</span>
+                <span class="text">Dayak At</span>
+            </button>
+            
+            <button class="action-btn explode-btn" onclick="handleExplode()">
+                <span class="emoji">💥</span>
+                <span class="text">Patlat</span>
+            </button>
+        </div>
+
+        <!-- Partiküller Container -->
+        <div id="particles-container"></div>
+    </div>
+
+    <script>
+        let isAnimating = false;
+        let isMusicPlaying = false;
+
+        // Ses elementleri
+        const bgMusic = document.getElementById('bgMusic');
+        const slapSound = document.getElementById('slapSound');
+        const punchSound = document.getElementById('punchSound');
+        const hitSound = document.getElementById('hitSound');
+        const explodeSound = document.getElementById('explodeSound');
+
+        // Müzik toggle
+        function toggleMusic() {
+            const musicIcon = document.getElementById('musicIcon');
+            
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicIcon.textContent = '🔇';
+                isMusicPlaying = false;
+            } else {
+                bgMusic.volume = 0.4; // Biraz daha yüksek ses
+                bgMusic.play().catch(e => console.log('Müzik oynatılamadı:', e));
+                musicIcon.textContent = '🤘';
+                isMusicPlaying = true;
+            }
+        }
+
+        // Ses çal
+        function playSound(sound) {
+            sound.currentTime = 0;
+            sound.volume = 0.7;
+            sound.play().catch(e => console.log('Ses oynatılamadı:', e));
+        }
+
+        // Komik Mesajlar
+        const funnyMessages = {
+            slap: [
+                "ŞAAAAAK! 👋😵",
+                "Tokatlandım ama hak ettim! 😂",
+                "Ayyy canım yandı! 🤕",
+                "Bir daha yapmam İlayda! 😅"
+            ],
+            punch: [
+                "K.O! 👊💫",
+                "Yumruğun sert İlayda! 😵",
+                "Gözlerim döndü! 😵‍💫",
+                "Sen hiç acımıyorsun! 😂"
+            ],
+            beat: [
+                "Yeter artık! 😭",
+                "Dayak mı yedim ben? 😵",
+                "Pes ettim pes! 🏳️",
+                "Bağışla beni İlayda! 😂"
+            ],
+            explode: [
+                "BOOOOM! 💥",
+                "Parça parça oldum! 🧨",
+                "Patlattın beni! 💣",
+                "İntikamım olacak! 😈😂"
+            ]
+        };
+
+        // Mesaj Göster
+        function showMessage(messages) {
+            const bubble = document.getElementById('message-bubble');
+            const text = document.getElementById('message-text');
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            text.textContent = randomMessage;
+            
+            bubble.classList.add('show');
+            
+            setTimeout(() => {
+                bubble.classList.remove('show');
+            }, 3000);
+        }
+
+        // Partiküller Oluştur
+        function createParticles(emoji, count = 10) {
+            const container = document.getElementById('particles-container');
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.textContent = emoji;
+                    
+                    const startX = Math.random() * window.innerWidth;
+                    const startY = window.innerHeight / 2 + (Math.random() * 200 - 100);
+                    
+                    particle.style.left = startX + 'px';
+                    particle.style.top = startY + 'px';
+                    
+                    container.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+
+        // Yüz ifadesini değiştir
+        function changeFaceExpression(type) {
+            const leftEye = document.getElementById('leftEye');
+            const rightEye = document.getElementById('rightEye');
+            const smile = document.getElementById('smile');
+
+            if (type === 'pain') {
+                leftEye.classList.add('dizzy');
+                rightEye.classList.add('dizzy');
+                smile.classList.add('pain');
+            } else {
+                leftEye.classList.remove('dizzy');
+                rightEye.classList.remove('dizzy');
+                smile.classList.remove('pain');
+            }
+        }
+
+        // Tokat Animasyonu
+        function handleSlap() {
+            if (isAnimating) return;
+            isAnimating = true;
+            
+            const character = document.getElementById('character');
+            character.classList.add('slapping');
+            changeFaceExpression('pain');
+            
+            playSound(slapSound);
+            showMessage(funnyMessages.slap);
+            createParticles('👋', 12);
+            createParticles('💫', 10);
+            createParticles('✨', 8);
+            
+            setTimeout(() => {
+                character.classList.remove('slapping');
+                changeFaceExpression('normal');
+                isAnimating = false;
+            }, 600);
+        }
+
+        // Yumruk Animasyonu
+        function handlePunch() {
+            if (isAnimating) return;
+            isAnimating = true;
+            
+            const character = document.getElementById('character');
+            character.classList.add('punching');
+            changeFaceExpression('pain');
+            
+            playSound(punchSound);
+            showMessage(funnyMessages.punch);
+            createParticles('👊', 15);
+            createParticles('💢', 10);
+            createParticles('💥', 8);
+            
+            setTimeout(() => {
+                character.classList.remove('punching');
+                changeFaceExpression('normal');
+                isAnimating = false;
+            }, 800);
+        }
+
+        // Dayak Animasyonu
+        function handleBeat() {
+            if (isAnimating) return;
+            isAnimating = true;
+            
+            const character = document.getElementById('character');
+            character.classList.add('beating');
+            changeFaceExpression('pain');
+            
+            playSound(hitSound);
+            showMessage(funnyMessages.beat);
+            createParticles('💪', 15);
+            createParticles('💥', 12);
+            createParticles('💫', 10);
+            createParticles('😵', 8);
+            
+            setTimeout(() => {
+                character.classList.remove('beating');
+                changeFaceExpression('normal');
+                isAnimating = false;
+            }, 1000);
+        }
+
+        // Patlama Animasyonu
+        function handleExplode() {
+            if (isAnimating) return;
+            isAnimating = true;
+            
+            const character = document.getElementById('character');
+            character.classList.add('exploding');
+            changeFaceExpression('pain');
+            
+            playSound(explodeSound);
+            showMessage(funnyMessages.explode);
+            createParticles('💥', 20);
+            createParticles('🧨', 15);
+            createParticles('💣', 10);
+            createParticles('🔥', 12);
+            
+            setTimeout(() => {
+                character.classList.remove('exploding');
+                changeFaceExpression('normal');
+                isAnimating = false;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
